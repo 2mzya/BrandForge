@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandForge Studio — Startup Launch-Kit Generator</title>
+<meta name="description" content="BrandForge Studio generates your startup launch kit in the browser: business names, logo, color palette, slogans in English and Arabic, landing page, business plan, pricing, 30-day social calendar, pitch deck and brand book.">
+<meta name="keywords" content="startup launch kit, business name generator, logo generator, brand kit, pitch deck, business plan generator, Arabic branding">
+<meta name="author" content="Mohamad Z">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://2mzya.github.io/BrandForge/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BrandForge Studio — Startup Launch-Kit Generator">
+<meta property="og:description" content="From one business idea to names, logo, colors, slogans, landing page, plan, pricing, content calendar and pitch deck — entirely in your browser.">
+<meta property="og:url" content="https://2mzya.github.io/BrandForge/">
+<meta property="og:site_name" content="BrandForge Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BrandForge Studio — Startup Launch-Kit Generator">
+<meta name="twitter:description" content="Generate a complete startup launch kit from a single idea. English and Arabic, RTL ready, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23c9a24b' font-family='sans-serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;700&family=Poppins:wght@500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BrandForge Studio","url":"https://2mzya.github.io/BrandForge/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohamad Z","url":"https://2mzya.github.io/"},"description":"A complete startup launch-kit generator running entirely in the browser: names, logo, palette, slogans, landing page, business plan, pricing, social calendar, pitch deck and brand book."}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#dashboard" aria-label="BrandForge Studio home">
+    <span class="brand-mark" aria-hidden="true">✦</span>
+    <span class="brand-name">BrandForge <em>Studio</em></span>
+  </a>
+  <nav class="top-actions" aria-label="Global">
+    <button type="button" class="btn ghost" id="sampleBtn" data-i18n="sample">Sample project</button>
+    <button type="button" class="btn ghost" id="langBtn" aria-label="Toggle language">العربية</button>
+    <button type="button" class="btn dark" id="saveBtn" data-i18n="saveProject">Save project</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow" data-i18n="heroEyebrow">✦ STARTUP LAUNCH KIT · EN / عربي</p>
+  <h1 data-i18n="heroTitle">One idea in. A whole brand out.</h1>
+  <p class="hero-sub" data-i18n="heroSub">Enter your business idea once, then forge names, a logo, colors, slogans, a landing page, a business plan, pricing, a 30-day content calendar, a pitch deck and a brand book — all in your browser, no sign-up.</p>
+  <div class="hero-stats" id="heroStats"></div>
+</section>
+
+<div class="ad-slot" role="complementary" aria-label="Advertisement slot 1">
+  <span class="ad-label">AD</span>
+  <p data-i18n="ad1">Advertisement slot 1 — reserved for a sponsor banner (728×90)</p>
+</div>
+
+<main id="main" class="layout">
+  <aside class="sidebar" aria-label="Modules">
+    <p class="eyebrow" data-i18n="modules">MODULES</p>
+    <nav id="moduleNav" class="module-nav"></nav>
+    <div class="side-card">
+      <p class="eyebrow" data-i18n="progress">LAUNCH PROGRESS</p>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBarWrap"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="muted" id="progressText"></p>
+    </div>
+    <div class="side-card">
+      <p class="eyebrow" data-i18n="savedProjects">SAVED PROJECTS</p>
+      <div id="savedList"></div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <section class="card" id="dashboard" aria-labelledby="dashTitle">
+      <p class="eyebrow" data-i18n="dashEyebrow">✦ DASHBOARD</p>
+      <h2 id="dashTitle" data-i18n="dashTitle">Your project brief</h2>
+      <p class="muted" data-i18n="dashSub">Everything below shares this brief. Change it and every module regenerates from the same state. Autosaved locally as you type.</p>
+      <form id="briefForm" class="grid2" autocomplete="off">
+        <label class="field wide"><span data-i18n="fIdea">Business idea</span>
+          <input id="fIdea" type="text" placeholder="e.g. Specialty coffee subscription for remote workers">
+        </label>
+        <label class="field"><span data-i18n="fIndustry">Industry</span>
+          <select id="fIndustry">
+            <option value="technology">Technology / SaaS</option>
+            <option value="food">Food &amp; Beverage</option>
+            <option value="fashion">Fashion &amp; Beauty</option>
+            <option value="health">Health &amp; Fitness</option>
+            <option value="education">Education</option>
+            <option value="finance">Finance</option>
+            <option value="travel">Travel &amp; Hospitality</option>
+            <option value="ecommerce">E-commerce / Retail</option>
+            <option value="creative">Creative / Media</option>
+            <option value="realestate">Real Estate</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="fAudience">Target audience</span>
+          <input id="fAudience" type="text" placeholder="e.g. busy remote professionals">
+        </label>
+        <label class="field"><span data-i18n="fTone">Brand tone</span>
+          <select id="fTone">
+            <option value="bold">Bold</option>
+            <option value="friendly">Friendly</option>
+            <option value="luxury">Luxury</option>
+            <option value="minimal">Minimal</option>
+            <option value="playful">Playful</option>
+            <option value="trustworthy">Trustworthy</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="fKeywords">Keywords (comma separated)</span>
+          <input id="fKeywords" type="text" placeholder="e.g. coffee, ritual, morning, craft">
+        </label>
+        <label class="field"><span data-i18n="fBudget">Launch budget (USD)</span>
+          <input id="fBudget" type="number" min="0" step="50" value="5000">
+        </label>
+        <label class="field"><span data-i18n="fProjectName">Project name</span>
+          <input id="fProjectName" type="text" placeholder="Untitled project">
+        </label>
+      </form>
+      <div id="dashSummary" class="summary-grid"></div>
+      <div class="row wrap">
+        <button type="button" class="btn dark" id="forgeAllBtn" data-i18n="forgeAll">Forge everything ↗</button>
+        <button type="button" class="btn ghost" id="newProjectBtn" data-i18n="newProject">New project</button>
+      </div>
+    </section>
+
+    <section class="card module" id="mod-names" aria-labelledby="namesTitle">
+      <p class="eyebrow">01 · <span data-i18n="m1e">NAME GENERATOR</span></p>
+      <h2 id="namesTitle" data-i18n="m1t">Business names</h2>
+      <p class="muted" data-i18n="m1s">50 names across compound, invented, prefix/suffix and Arabic-transliteration styles, each scored for length and pronounceability. Domain rows validate format only — real availability must be checked at a registrar.</p>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="gen-names" data-i18n="generate">Generate</button>
+        <button type="button" class="btn ghost" data-action="gen-names" data-i18n="regenerate">Regenerate</button>
+        <label class="inline"><span data-i18n="styleFilter">Style</span>
+          <select id="nameStyleFilter">
+            <option value="all">All styles</option><option value="compound">Compound</option>
+            <option value="invented">Invented</option><option value="affix">Prefix / suffix</option>
+            <option value="arabic">Arabic transliteration</option>
+          </select>
+        </label>
+        <label class="inline check"><input type="checkbox" id="nameFavOnly"> <span data-i18n="favOnly">Favorites only</span></label>
+      </div>
+      <p class="muted" id="selectedNameLine"></p>
+      <div id="namesGrid" class="names-grid"></div>
+    </section>
+
+    <section class="card module" id="mod-logo" aria-labelledby="logoTitle">
+      <p class="eyebrow">02 · <span data-i18n="m2e">LOGO STUDIO</span></p>
+      <h2 id="logoTitle" data-i18n="m2t">Logo studio</h2>
+      <p class="muted" data-i18n="m2s">Pick an icon, font, color scheme and layout. The variant grid updates live; export production SVG or PNG.</p>
+      <div id="logoControls"></div>
+      <div id="logoPreview" class="logo-preview"></div>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="logo-svg" data-i18n="dlSvg">Download SVG</button>
+        <button type="button" class="btn ghost" data-action="logo-png" data-i18n="dlPng">Download PNG</button>
+        <button type="button" class="btn ghost" data-action="logo-random" data-i18n="shuffle">Shuffle variants</button>
+      </div>
+      <h3 data-i18n="variants">Variants</h3>
+      <div id="logoVariants" class="logo-variants"></div>
+    </section>
+
+    <section class="card module" id="mod-colors" aria-labelledby="colorsTitle">
+      <p class="eyebrow">03 · <span data-i18n="m3e">COLOR PALETTE</span></p>
+      <h2 id="colorsTitle" data-i18n="m3t">Color palette</h2>
+      <p class="muted" data-i18n="m3s">Harmonious palettes from a base color or your industry mood. Lock colors you love, copy hex values, and check every pair against WCAG AA/AAA.</p>
+      <div class="row wrap">
+        <label class="inline"><span data-i18n="baseColor">Base color</span> <input type="color" id="baseColor" value="#c9a24b"></label>
+        <label class="inline"><span data-i18n="harmony">Harmony</span>
+          <select id="harmony">
+            <option value="complementary">Complementary</option><option value="analogous">Analogous</option>
+            <option value="triadic">Triadic</option><option value="monochrome">Monochrome</option>
+          </select>
+        </label>
+        <button type="button" class="btn dark" data-action="gen-palette" data-i18n="generate">Generate</button>
+        <button type="button" class="btn ghost" data-action="palette-mood" data-i18n="fromMood">From industry mood</button>
+        <button type="button" class="btn ghost" data-action="palette-copy-all" data-i18n="copyAll">Copy all hex</button>
+      </div>
+      <div id="paletteRow" class="palette-row"></div>
+      <h3 data-i18n="contrast">WCAG contrast matrix</h3>
+      <div id="contrastWrap" class="table-wrap"></div>
+    </section>
+
+    <section class="card module" id="mod-slogans" aria-labelledby="slogansTitle">
+      <p class="eyebrow">04 · <span data-i18n="m4e">SLOGAN GENERATOR</span></p>
+      <h2 id="slogansTitle" data-i18n="m4t">Slogans — English &amp; Arabic</h2>
+      <p class="muted" data-i18n="m4s">At least 30 slogans per language, built from your idea, audience and tone. Star favorites and copy with one click.</p>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="gen-slogans" data-i18n="generate">Generate</button>
+        <div class="seg" role="tablist" aria-label="Slogan language">
+          <button type="button" class="seg-btn active" data-action="slogan-lang" data-lang="en">English</button>
+          <button type="button" class="seg-btn" data-action="slogan-lang" data-lang="ar">العربية</button>
+        </div>
+        <label class="inline check"><input type="checkbox" id="sloganFavOnly"> <span data-i18n="favOnly">Favorites only</span></label>
+      </div>
+      <div id="slogansList" class="slogans-list"></div>
+    </section>
+
+    <section class="card module" id="mod-landing" aria-labelledby="landingTitle">
+      <p class="eyebrow">05 · <span data-i18n="m5e">LANDING PAGE BUILDER</span></p>
+      <h2 id="landingTitle" data-i18n="m5t">Landing page</h2>
+      <p class="muted" data-i18n="m5s">A live preview built from your name, logo, colors and slogan. Edit the copy, then export a standalone single-file HTML page.</p>
+      <div id="landingControls"></div>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="landing-export" data-i18n="exportHtml">Export HTML ↗</button>
+        <button type="button" class="btn ghost" data-action="landing-refresh" data-i18n="refreshPreview">Refresh preview</button>
+      </div>
+      <iframe id="landingFrame" class="landing-frame" title="Landing page preview" sandbox="allow-same-origin"></iframe>
+    </section>
+
+    <section class="card module" id="mod-plan" aria-labelledby="planTitle">
+      <p class="eyebrow">06 · <span data-i18n="m6e">BUSINESS PLAN</span></p>
+      <h2 id="planTitle" data-i18n="m6t">Business plan</h2>
+      <p class="muted" data-i18n="m6s">A structured plan with market sizing, an editable competitor table, revenue model, cost breakdown and a break-even calculator with chart.</p>
+      <div id="planControls"></div>
+      <div id="planOutput"></div>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="plan-md" data-i18n="exportMd">Export Markdown</button>
+        <button type="button" class="btn ghost" data-action="plan-print" data-i18n="print">Print</button>
+      </div>
+    </section>
+
+    <section class="card module" id="mod-pricing" aria-labelledby="pricingTitle">
+      <p class="eyebrow">07 · <span data-i18n="m7e">PRICING CALCULATOR</span></p>
+      <h2 id="pricingTitle" data-i18n="m7t">Pricing calculator</h2>
+      <p class="muted" data-i18n="m7s">Cost-plus and margin pricing, a competitor anchor, three subscription tiers and break-even units with a profit chart.</p>
+      <div id="pricingControls"></div>
+      <div id="pricingOutput"></div>
+    </section>
+
+    <section class="card module" id="mod-calendar" aria-labelledby="calTitle">
+      <p class="eyebrow">08 · <span data-i18n="m8e">CONTENT CALENDAR</span></p>
+      <h2 id="calTitle" data-i18n="m8t">30-day social content calendar</h2>
+      <p class="muted" data-i18n="m8s">Thirty ready posts with hook, caption, hashtags and CTA, in English or Arabic, for your chosen platform.</p>
+      <div id="calendarControls"></div>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="gen-calendar" data-i18n="generate">Generate</button>
+        <button type="button" class="btn ghost" data-action="calendar-csv" data-i18n="exportCsv">Export CSV</button>
+        <button type="button" class="btn ghost" data-action="calendar-copy" data-i18n="copyAll">Copy all</button>
+      </div>
+      <div id="calendarOutput" class="table-wrap"></div>
+    </section>
+
+    <section class="card module" id="mod-deck" aria-labelledby="deckTitle">
+      <p class="eyebrow">09 · <span data-i18n="m9e">PITCH DECK</span></p>
+      <h2 id="deckTitle" data-i18n="m9t">Pitch deck outline</h2>
+      <p class="muted" data-i18n="m9s">Eleven slides generated from your project data. Preview in-app, export Markdown or a standalone HTML slide file.</p>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="gen-deck" data-i18n="generate">Generate</button>
+        <button type="button" class="btn ghost" data-action="deck-md" data-i18n="exportMd">Export Markdown</button>
+        <button type="button" class="btn ghost" data-action="deck-html" data-i18n="exportHtml">Export HTML ↗</button>
+      </div>
+      <div id="deckPreview"></div>
+      <div id="deckGrid" class="deck-grid"></div>
+    </section>
+
+    <section class="card module" id="mod-brandkit" aria-labelledby="kitTitle">
+      <p class="eyebrow">10 · <span data-i18n="m10e">BRAND KIT EXPORT</span></p>
+      <h2 id="kitTitle" data-i18n="m10t">Brand kit &amp; brand book</h2>
+      <p class="muted" data-i18n="m10s">Download the full project as JSON, or open a printable brand book with logo, colors, fonts, voice and slogans.</p>
+      <div id="kitSummary"></div>
+      <div class="row wrap">
+        <button type="button" class="btn dark" data-action="kit-json" data-i18n="dlJson">Download project JSON</button>
+        <button type="button" class="btn ghost" data-action="kit-book" data-i18n="openBook">Open printable brand book ↗</button>
+        <label class="btn ghost file-btn"><span data-i18n="importJson">Import JSON</span><input type="file" id="importFile" accept="application/json" hidden></label>
+      </div>
+    </section>
+
+    <div class="ad-slot" role="complementary" aria-label="Advertisement slot 2">
+      <span class="ad-label">AD</span>
+      <p data-i18n="ad2">Advertisement slot 2 — reserved for a sponsor card (300×250)</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <a class="byline" href="https://2mzya.github.io/" target="_blank" rel="noopener">BY MOHAMAD Z ↗</a>
+  <p>© 2026 BrandForge Studio. All rights reserved.</p>
+  <p class="muted" data-i18n="footerNote">Runs entirely in your browser. Your projects never leave this device.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
